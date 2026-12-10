@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 421" width="900" height="421"
+     role="img" aria-labelledby="title description">
+  <title id="title">Medium Plus decoder-only Transformer architecture</title>
+  <desc id="description">SVG token IDs and learned positions feed eight pre-normalized residual blocks, then a final layer norm and a vocabulary head tied to the token embeddings. Each block contains masked multi-head self-attention and a four-times expansion GELU MLP. Both sublayers have residual skip connections.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L7 4L0 8Z" fill="#59768e"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #152741; }
+      .label { font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .small { font-size: 13px; fill: #485c74; text-anchor: middle; }
+      .connector { fill: none; stroke: #59768e; stroke-width: 1.6; marker-end: url(#arrow); }
+      .unit { fill: white; stroke: #bdcedf; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="899" height="420" rx="14" fill="#fff" stroke="#dce5ee"/>
+  <text x="35" y="48" font-size="27" font-weight="700">Medium Plus Transformer</text>
+  <text x="35" y="74" font-size="15" fill="#485c74">21.6M parameters · 1,024-token context · causal next-token prediction</text>
+
+  <rect class="unit" x="36" y="109" width="128" height="83" rx="9"/>
+  <rect class="unit" x="192" y="109" width="160" height="83" rx="9"/>
+  <rect x="380" y="109" width="174" height="83" rx="9" fill="#eaf2fc" stroke="#8fb3e0"/>
+  <rect class="unit" x="582" y="109" width="132" height="83" rx="9"/>
+  <rect x="742" y="109" width="122" height="83" rx="9" fill="#e9f6f4" stroke="#82c3ba"/>
+
+  <path class="connector" d="M166 150H188"/>
+  <path class="connector" d="M354 150H376"/>
+  <path class="connector" d="M556 150H578"/>
+  <path class="connector" d="M716 150H738"/>
+
+  <text class="label" x="100" y="144">SVG token IDs</text>
+  <text class="small" x="100" y="166">ByteLevel BPE</text>
+  <text class="label" x="272" y="142">Token + position</text>
+  <text class="small" x="272" y="165">Learned embeddings</text>
+  <text class="label" x="467" y="142">8 decoder blocks</text>
+  <text class="small" x="467" y="165">448 channels · 8 heads</text>
+  <text class="label" x="648" y="142">LayerNorm</text>
+  <text class="small" x="648" y="165">Tied output head</text>
+  <text class="label" x="803" y="142">Logits</text>
+  <text class="small" x="803" y="165">4,096 tokens</text>
+
+  <rect x="36" y="220" width="828" height="167" rx="10" fill="#f3f7fc" stroke="#dce5ee"/>
+  <text x="56" y="250" font-size="16" font-weight="700">Inside each decoder block</text>
+  <text x="842" y="249" text-anchor="end" font-size="13" fill="#485c74">Pre-normalization · residual connections</text>
+
+  <path class="connector" d="M100 332V278H455V311"/>
+  <path class="connector" d="M491 332V278H762V311"/>
+
+  <rect class="unit" x="121" y="307" width="110" height="51" rx="7"/>
+  <rect class="unit" x="258" y="307" width="154" height="51" rx="7"/>
+  <circle cx="455" cy="332" r="17" fill="#eaf2fc" stroke="#8fb3e0"/>
+  <rect class="unit" x="520" y="307" width="103" height="51" rx="7"/>
+  <rect class="unit" x="650" y="307" width="70" height="51" rx="7"/>
+  <circle cx="762" cy="332" r="17" fill="#eaf2fc" stroke="#8fb3e0"/>
+
+  <path class="connector" d="M76 332H117"/>
+  <path class="connector" d="M233 332H254"/>
+  <path class="connector" d="M414 332H434"/>
+  <path class="connector" d="M474 332H516"/>
+  <path class="connector" d="M625 332H646"/>
+  <path class="connector" d="M722 332H741"/>
+  <path class="connector" d="M781 332H822"/>
+
+  <text class="label" x="66" y="338">x</text>
+  <text class="label" x="176" y="338">LayerNorm</text>
+  <text class="label" x="335" y="328">Causal attention</text>
+  <text class="small" x="335" y="347">8 heads × 56</text>
+  <text class="label" x="455" y="338">+</text>
+  <text class="label" x="571" y="338">LayerNorm</text>
+  <text class="label" x="685" y="328">MLP</text>
+  <text class="small" x="685" y="347">4× width</text>
+  <text class="label" x="762" y="338">+</text>
+  <text class="label" x="838" y="338">y</text>
+</svg>
